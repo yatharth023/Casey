@@ -1,0 +1,95 @@
+# ============================================================================
+# WebPilot AI Agent — .gitignore
+# ============================================================================
+# What we deliberately keep tracked:
+#   - .env.example (template — safe to commit)
+#   - screenshots/.gitkeep, logs/.gitkeep (preserve empty dirs)
+#   - README.md, ARCHITECTURE.md, source code under agent/ tools/ utils/
+# ============================================================================
+
+# ---- Secrets & local configuration -----------------------------------------
+# NEVER commit a populated .env — it contains GROQ_API_KEY.
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+credentials.json
+
+# ---- Python bytecode / build artifacts -------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ---- Virtual environments --------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---- Test / coverage / type-check caches -----------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+
+# ---- Runtime artefacts produced by the agent -------------------------------
+# Per-run outputs the agent writes — re-generated on every execution, not
+# something we want in version control. We ignore *contents* but keep the
+# directory itself tracked via .gitkeep so a fresh clone has the layout.
+logs/*
+!logs/.gitkeep
+screenshots/*
+!screenshots/.gitkeep
+report.json
+*.report.json
+
+# ---- Playwright -------------------------------------------------------------
+# Playwright caches the browser binaries under ~/Library/Caches by default,
+# but if a user ever points it at the project directory we want to skip it.
+playwright-report/
+test-results/
+.playwright/
+
+# ---- IDE / editor configs --------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*.swn
+*~
+.project
+.pydevproject
+
+# ---- OS junk ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ---- Jupyter / notebook checkpoints ----------------------------------------
+.ipynb_checkpoints/
+
+# ---- Node / extras (just in case the project ever grows a frontend) --------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
